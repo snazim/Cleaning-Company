@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CleanPro — Professional Cleaning Services</title>
+  <meta name="description" content="Affordable, reliable home and office cleaning. Book online in minutes. Eco‑friendly products. Trained & vetted cleaners." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card:#101a2d;
+      --text:#e6edf6;
+      --muted:#b8c2d9;
+      --brand:#10b981;
+      --brand-2:#0ea5e9;
+      --accent:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --maxw: 1150px;
+    }
+    *,*::before,*::after{ box-sizing: border-box; }
+    html,body{ margin:0; padding:0; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(16,185,129,.15), transparent 60%),
+                  radial-gradient(800px 400px at 10% -10%, rgba(14,165,233,.15), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    img{ max-width:100%; display:block; }
+    a{ color: inherit; text-decoration: none; }
+    .container{ width:min(100% - 2rem, var(--maxw)); margin-inline:auto; }
+    .btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.9rem 1.2rem; border-radius:999px; font-weight:600; letter-spacing:.2px; transition:.2s ease; border:1px solid transparent; }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    .btn.primary:hover{ transform: translateY(-2px); }
+    .btn.ghost{ background: transparent; border-color: rgba(230,237,246,.18); }
+    .btn.ghost:hover{ background: rgba(230,237,246,.06); }
+    .badge{ font-size:.75rem; padding:.3rem .65rem; border-radius:999px; background: rgba(16,185,129,.15); color:#a7f3d0; border:1px solid rgba(16,185,129,.35); }
+    header{
+      position: sticky; top:0; z-index: 50; backdrop-filter: saturate(180%) blur(8px);
+      background: rgba(11,18,32,.6); border-bottom: 1px solid rgba(230,237,246,.08);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; }
+    .brand{ display:flex; align-items:center; gap:.65rem; font-weight:800; letter-spacing:.3px; }
+    .brand .logo{ width:34px; height:34px; border-radius:9px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; font-weight:900; color:white; }
+    nav ul{ list-style:none; display:flex; gap:1rem; padding:0; margin:0; }
+    nav a{ padding:.6rem .8rem; border-radius:10px; color: var(--muted); }
+    nav a:hover, nav a.active{ background: rgba(230,237,246,.07); color: var(--text); }
+    .nav-actions{ display:flex; gap:.6rem; align-items:center; }
+    .menu-btn{ display:none; }
+    .hero{ padding: 5rem 0 3.5rem; }
+    .hero-grid{ display:grid; gap:2rem; grid-template-columns: 1.2fr .8fr; align-items:center; }
+    .hero h1{ font-size: clamp(2rem, 1.1rem + 3vw, 3.25rem); line-height:1.1; margin:.5rem 0 1rem; }
+    .hero p{ color: var(--muted); font-size:1.05rem; }
+    .hero .card{ background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(230,237,246,.08); border-radius: var(--radius); padding:1rem; }
+    .kpis{ display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-top:1rem; }
+    .kpi{ background: var(--card); border:1px solid rgba(230,237,246,.08); border-radius: 16px; padding:1rem; text-align:center; }
+    .kpi .num{ font-size:1.6rem; font-weight:800; }
+    section{ padding: 3.5rem 0; }
+    .section-head{ display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.5rem; }
+    .section-head h2{ margin:0; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem); }
+    .grid{ display:grid; gap:1rem; }
+    .services{ grid-template-columns: repeat(3, 1fr); }
+    .card{ background: var(--card); border:1px solid rgba(230,237,246,.08); border-radius: var(--radius); padding:1rem; box-shadow: var(--shadow); }
+    .icon{ width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background: rgba(14,165,233,.15); color:#7dd3fc; font-weight:800; }
+    .features{ grid-template-columns: repeat(4,1fr); }
+    .pricing{ grid-template-columns: repeat(3,1fr); }
+    .price-card{ position:relative; overflow:hidden; }
+    .price{ font-size:2rem; font-weight:800; }
+    .price small{ font-size:.85rem; color:var(--muted); font-weight:600; }
+    .ribbon{ position:absolute; right:-48px; top:18px; rotate: 35deg; background: linear-gradient(135deg, var(--brand-2), var(--brand)); color:white; padding:.4rem 3.4rem; font-weight:700; box-shadow: var(--shadow); }
+    .testimonials{ position:relative; }
+    .slider{
+      overflow:hidden; position:relative; border-radius: var(--radius); border:1px solid rgba(230,237,246,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    }
+    .slides{ display:flex; transition: transform .5s ease; }
+    .slide{ min-width: 100%; padding:1.25rem; }
+    .slider-nav{ display:flex; justify-content:center; gap:.5rem; margin-top:.75rem; }
+    .dot{ width:10px; height:10px; border-radius:999px; background: rgba(230,237,246,.25); cursor:pointer; }
+    .dot.active{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+    details{ background: var(--card); border:1px solid rgba(230,237,246,.08); border-radius: 12px; padding: .9rem 1rem; }
+    details summary{ cursor:pointer; font-weight:700; }
+    .cta{
+      background: linear-gradient(135deg, rgba(16,185,129,.25), rgba(14,165,233,.25));
+      border:1px solid rgba(230,237,246,.12); border-radius: var(--radius); padding:1.25rem; text-align:center; box-shadow: var(--shadow);
+    }
+    footer{ border-top:1px solid rgba(230,237,246,.08); padding:2rem 0; color: var(--muted); }
+    .form{ display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+    .form .full{ grid-column: 1 / -1; }
+    input, select, textarea{ width:100%; padding:.9rem 1rem; border-radius:12px; border:1px solid rgba(230,237,246,.15); background: #0c1526; color: var(--text); outline: none; }
+    input:focus, select:focus, textarea:focus{ border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(14,165,233,.25); }
+    .help{ font-size:.85rem; color: var(--muted); }
+    .error{ color: #fecaca; }
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .services{ grid-template-columns: 1fr 1fr; }
+      .features{ grid-template-columns: 1 fr 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+      .kpis{ grid-template-columns: 1fr 1fr 1fr; }
+      nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; }
+    }
+    @media (max-width: 540px){
+      .services{ grid-template-columns: 1fr; }
+      .features{ grid-template-columns: 1fr; }
+      .kpis{ grid-template-columns: 1fr 1fr; }
+      .form{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="CleanPro Home">
+        <span class="logo">CP</span>
+        <span>CleanPro</span>
+      </a>
+      <nav>
+        <ul id="navLinks" aria-label="Primary">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn ghost" href="tel:+97400000000">Call: +974 0000 0000</a>
+        <button class="btn primary menu-btn" id="menuBtn" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Trusted • Eco‑friendly • Insured</span>
+        <h1>Shine brighter with <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">professional cleaning</span>.</h1>
+        <p>Homes, offices, and commercial spaces cleaned by vetted pros. Flexible schedules, fair prices, and a happiness guarantee.</p>
+        <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap;">
+          <a class="btn primary" href="#booking">Book a Cleaning</a>
+          <a class="btn ghost" href="https://wa.me/97400000000?text=Hi%20CleanPro!%20I'd%20like%20to%20book%20a%20cleaning" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="num">2,500+</div><div>Jobs completed</div></div>
+          <div class="kpi"><div class="num">4.9★</div><div>Average rating</div></div>
+          <div class="kpi"><div class="num">100%</div><div>Satisfaction</div></div>
+        </div>
+      </div>
+      <div class="card" aria-label="Booking quick form">
+        <h3 style="margin:0 0 .5rem">Get an instant quote</h3>
+        <form id="quoteForm" class="form">
+          <div>
+            <label for="qService">Service</label>
+            <select id="qService" required>
+              <option value="">Select…</option>
+              <option>Home Cleaning</option>
+              <option>Office Cleaning</option>
+              <option>Deep Cleaning</option>
+              <option>Move‑in / Move‑out</option>
+              <option>Carpet & Sofa</option>
+            </select>
+          </div>
+          <div>
+            <label for="qSize">Property size</label>
+            <select id="qSize" required>
+              <option value="">Select…</option>
+              <option>Studio</option>
+              <option>1 Bedroom</option>
+              <option>2 Bedrooms</option>
+              <option>3+ Bedrooms</option>
+              <option>Office (per sqm)</option>
+            </select>
+          </div>
+          <div>
+            <label for="qDate">Preferred date</label>
+            <input id="qDate" type="date" required />
+          </div>
+          <div>
+            <label for="qTime">Time</label>
+            <input id="qTime" type="time" required />
+          </div>
+          <div class="full">
+            <label for="qPhone">Phone</label>
+            <input id="qPhone" type="tel" placeholder="e.g., +974 3XX XXX XX" required />
+            <p id="qHelp" class="help"></p>
+          </div>
+          <div class="full" style="display:flex; gap:.6rem; flex-wrap:wrap;">
+            <button type="submit" class="btn primary">Get Quote via WhatsApp</button>
+            <button type="button" class="btn ghost" id="saveQuote">Save for later</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Services</h2>
+        <p class="help">Tailored plans for homes, offices, and facilities.</p>
+      </div>
+      <div class="grid services">
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Home Cleaning</h3>
+          <p>Recurring or one‑off cleaning for apartments & villas. Kitchens, bathrooms, dusting, floors, and more.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Office Cleaning</h3>
+          <p>Daily/weekly schedules for workspaces, meeting rooms, and common areas with minimal disruption.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧽</div>
+          <h3>Deep Cleaning</h3>
+          <p>Top‑to‑bottom detailing, degreasing, inside cabinets, appliances, grout, and hard‑to‑reach areas.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🚚</div>
+          <h3>Move‑in / Move‑out</h3>
+          <p>Make your handover smooth. Landlord‑ready cleaning for empty properties with checklist.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛋️</div>
+          <h3>Carpet & Sofa</h3>
+          <p>Hot water extraction and stain treatment for sofas, carpets, mattresses, and rugs.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧼</div>
+          <h3>Disinfection</h3>
+          <p>Hospital‑grade sanitization using MOH‑approved chemicals and safe procedures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Why choose CleanPro?</h2>
+        <p class="help">We focus on quality, safety, and convenience.</p>
+      </div>
+      <div class="grid features">
+        <div class="card"><h4>Vetted & Trained Teams</h4><p>Background‑checked pros with ongoing training and supervision.</p></div>
+        <div class="card"><h4>Eco‑friendly Supplies</h4><p>Non‑toxic, pet‑safe products. We can also use your preferred brands.</p></div>
+        <div class="card"><h4>Flexible Scheduling</h4><p>Same‑day, weekends, and after‑hours options to fit your life.</p></div>
+        <div class="card"><h4>Insurance & Guarantee</h4><p>Fully insured. If you’re not happy, we’ll make it right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simple pricing</h2>
+        <p class="help">Transparent rates with no surprises.</p>
+      </div>
+      <div class="grid pricing">
+        <div class="card price-card">
+          <h3>Basic</h3>
+          <p class="help">Light clean • 2 hours</p>
+          <div class="price">QAR 149 <small>/ visit</small></div>
+          <ul>
+            <li>Kitchen & bathroom wipe‑down</li>
+            <li>Vacuum & mop floors</li>
+            <li>Dusting surfaces</li>
+          </ul>
+          <a class="btn ghost" href="#booking">Choose Basic</a>
+        </div>
+        <div class="card price-card" aria-label="Most popular plan">
+          <div class="ribbon">Most Popular</div>
+          <h3>Standard</h3>
+          <p class="help">Deep clean • 4 hours</p>
+          <div class="price">QAR 279 <small>/ visit</small></div>
+          <ul>
+            <li>All Basic features</li>
+            <li>Appliance exteriors</li>
+            <li>Bathroom detailing</li>
+            <li>Inside windows (reachable)</li>
+          </ul>
+          <a class="btn primary" href="#booking">Choose Standard</a>
+        </div>
+        <div class="card price-card">
+          <h3>Premium</h3>
+          <p class="help">Move‑in/out • 6 hours</p>
+          <div class="price">QAR 449 <small>/ visit</small></div>
+          <ul>
+            <li>All Standard features</li>
+            <li>Inside cabinets</li>
+            <li>Inside oven & fridge</li>
+            <li>Grout & scale removal</li>
+          </ul>
+          <a class="btn ghost" href="#booking">Choose Premium</a>
+        </div>
+      </div>
+      <p class="help" style="margin-top:.75rem">* Final pricing depends on property size, access, and condition. We’ll confirm before booking.</p>
+    </div>
+  </section>
+
+  <section id="reviews" class="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h2>Happy customers</h2>
+        <p class="help">Over 2,500 cleanings and counting.</p>
+      </div>
+      <div class="slider" aria-roledescription="carousel">
+        <div class="slides" id="slides">
+          <article class="slide">
+            <p>“They turned our apartment around in 3 hours. Super professional and friendly team.”</p>
+            <p class="help">— Sara A.</p>
+          </article>
+          <article class="slide">
+            <p>“Booked for an office deep clean. The place looks brand new. Highly recommended.”</p>
+            <p class="help">— Imran K.</p>
+          </article>
+          <article class="slide">
+            <p>“Reliable, on time, and great value. Love that they use eco products.”</p>
+            <p class="help">— Laila M.</p>
+          </article>
+        </div>
+      </div>
+      <div class="slider-nav" aria-label="Testimonials navigation">
+        <button class="dot" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h3>Need a cleaning ASAP?</h3>
+        <p>Chat with us on WhatsApp and we’ll try to fit you in today.</p>
+        <p><a class="btn primary" href="https://wa.me/97400000000?text=Hi%20CleanPro!%20Can%20you%20arrange%20a%20same-day%20cleaning%3F" target="_blank" rel="noopener">Message on WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact & Booking</h2>
+        <p class="help">We serve Doha & nearby areas. Mon–Sun, 8:00–20:00.</p>
+      </div>
+      <div class="grid" style="grid-template-columns: 1.1fr .9fr; gap:1.25rem;">
+        <div class="card" id="booking">
+          <h3 style="margin-top:0">Request a booking</h3>
+          <form class="form" id="bookingForm" novalidate>
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" required />
+            </div>
+            <div>
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" required />
+            </div>
+            <div>
+              <label for="email">Email (optional)</label>
+              <input id="email" name="email" type="email" />
+            </div>
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="">Select…</option>
+                <option>Home Cleaning</option>
+                <option>Office Cleaning</option>
+                <option>Deep Cleaning</option>
+                <option>Move‑in / Move‑out</option>
+                <option>Carpet & Sofa</option>
+                <option>Disinfection</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div>
+              <label for="time">Time</label>
+              <input id="time" name="time" type="time" required />
+            </div>
+            <div class="full">
+              <label for="address">Address</label>
+              <input id="address" name="address" placeholder="Area, street, building, unit" required />
+            </div>
+            <div class="full">
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any specifics we should know (pets, parking, access, etc.)"></textarea>
+            </div>
+            <div class="full" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;">
+              <button class="btn primary" type="submit">Send via WhatsApp</button>
+              <span id="formMsg" class="help" role="status"></span>
+            </div>
+          </form>
+        </div>
+        <aside class="card">
+          <h3 style="margin-top:0">Contact</h3>
+          <p><strong>Phone:</strong> <a href="tel:+97400000000">+974 0000 0000</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hello@cleanpro.qa">hello@cleanpro.qa</a></p>
+          <p><strong>Location:</strong> Doha, Qatar</p>
+          <hr style="border-color:rgba(230,237,246,.08)" />
+          <h4>Service Areas</h4>
+          <p class="help">The Pearl • Lusail • West Bay • Al Sadd • Al Waab • Al Wakrah</p>
+          <div style="aspect-ratio: 16/10; border-radius:12px; overflow:hidden; border:1px solid rgba(230,237,246,.08);">
+            <iframe title="Map" width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Doha%2C%20Qatar&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><h2>FAQ</h2></div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap:1rem;">
+        <details open>
+          <summary>Do you bring your own supplies?</summary>
+          <p>Yes, our teams bring all tools and eco‑friendly products. If you prefer specific brands, we can use yours.</p>
+        </details>
+        <details>
+          <summary>Are you insured?</summary>
+          <p>We’re fully insured. If anything goes wrong, we make it right.</p>
+        </details>
+        <details>
+          <summary>What’s your cancellation policy?</summary>
+          <p>Free changes up to 24 hours before the appointment. Late cancellations may incur a small fee.</p>
+        </details>
+        <details>
+          <summary>How do payments work?</summary>
+          <p>Cash, card, or bank transfer after the job. Monthly invoicing available for corporate clients.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div>&copy; <span id="year"></span> CleanPro Cleaning Services. All rights reserved.</div>
+      <div class="help">Made with ♻️ eco‑friendly practices.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click', () => {
+      const showing = getComputedStyle(navLinks).display !== 'none';
+      navLinks.style.display = showing ? 'none' : 'flex';
+      menuBtn.setAttribute('aria-expanded', String(!showing));
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if(!id || id.length < 2) return;
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const slides = document.getElementById('slides');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    let idx = 0;
+    function go(i){ idx = (i + dots.length) % dots.length; slides.style.transform = `translateX(-${idx * 100}%)`; dots.forEach((d,j)=>d.classList.toggle('active', j===idx)); }
+    dots.forEach((d,i)=> d.addEventListener('click', ()=>go(i)) );
+    go(0);
+    setInterval(()=>go(idx+1), 6000);
+    const phoneWhatsApp = '97400000000';
+    const quoteForm = document.getElementById('quoteForm');
+    const qHelp = document.getElementById('qHelp');
+    const saveQuoteBtn = document.getElementById('saveQuote');
+    function quoteMessage(){
+      const service = document.getElementById('qService').value;
+      const size = document.getElementById('qSize').value;
+      const date = document.getElementById('qDate').value;
+      const time = document.getElementById('qTime').value;
+      const phone = document.getElementById('qPhone').value.trim();
+      return { service, size, date, time, phone };
+    }
+    quoteForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      const {service,size,date,time,phone} = quoteMessage();
+      if(!service||!size||!date||!time||!phone){ qHelp.textContent = 'Please complete all fields.'; return; }
+      qHelp.textContent = '';
+      const txt = encodeURIComponent(`Quote request:%0AService: ${service}%0ASize: ${size}%0ADate: ${date} ${time}%0APhone: ${phone}`);
+      window.open(`https://wa.me/${phoneWhatsApp}?text=${txt}`, '_blank');
+    });
+    saveQuoteBtn?.addEventListener('click', () => {
+      const data = quoteMessage();
+      localStorage.setItem('savedQuote', JSON.stringify(data));
+      qHelp.textContent = 'Saved! We filled your booking form below.';
+      for(const [k,v] of Object.entries({service:data.service, date:data.date, time:data.time})){
+        const el = document.getElementById(k);
+        if(el && v) el.value = v;
+      }
+      const phoneEl = document.getElementById('phone');
+      if(phoneEl && data.phone) phoneEl.value = data.phone;
+    });
+    const bookingForm = document.getElementById('bookingForm');
+    const formMsg = document.getElementById('formMsg');
+    bookingForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(bookingForm).entries());
+      const required = ['name','phone','service','date','time','address'];
+      for(const key of required){ if(!data[key]){ formMsg.textContent = 'Please complete all required fields.'; return; } }
+      formMsg.textContent = '';
+      const text = encodeURIComponent(
+        `Booking request:%0AName: ${data.name}%0APhone: ${data.phone}%0AEmail: ${data.email||'-'}%0AService: ${data.service}%0ADate: ${data.date} ${data.time}%0AAddress: ${data.address}%0ANotes: ${data.notes||'-'}`
+      );
+      window.open(`https://wa.me/${phoneWhatsApp}?text=${text}`, '_blank');
+    });
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: 'CleanPro Cleaning Services',
+      image: 'https://example.com/logo.png',
+      url: 'https://example.com',
+      telephone: '+974 0000 0000',
+      address: { '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' },
+      areaServed: ['Doha','Lusail','Al Wakrah','Al Rayyan'],
+      slogan: 'Shine brighter with professional cleaning',
+      sameAs: []
+    };
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify(schema);
+    document.head.appendChild(ld);
+  </script>
+</body>
+</html>
